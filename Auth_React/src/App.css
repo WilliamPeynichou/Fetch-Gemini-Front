@@ -1,0 +1,336 @@
+/* Planètes flottantes en background */
+.planet-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.planet {
+  position: absolute;
+  border-radius: 50%;
+  box-shadow: inset -20px -20px 50px rgba(0,0,0,0.5);
+  animation: float 20s infinite ease-in-out alternate;
+}
+
+.planet-1 {
+  width: 200px;
+  height: 200px;
+  top: 10%;
+  right: 10%;
+  background: radial-gradient(circle at 30% 30%, #808080, #666666);
+  box-shadow: 0 0 50px rgba(128, 128, 128, 0.4);
+  animation-duration: 25s;
+}
+
+.planet-2 {
+  width: 120px;
+  height: 120px;
+  bottom: 20%;
+  left: 15%;
+  background: radial-gradient(circle at 30% 30%, #a0a0a0, #888888);
+  box-shadow: 0 0 40px rgba(160, 160, 160, 0.4);
+  animation-duration: 18s;
+  animation-delay: -5s;
+}
+
+.planet-3 {
+  width: 60px;
+  height: 60px;
+  top: 40%;
+  left: 40%;
+  background: radial-gradient(circle at 30% 30%, #b0b0b0, #999999);
+  box-shadow: 0 0 20px rgba(176, 176, 176, 0.3);
+  opacity: 0.6;
+  filter: blur(2px);
+  animation-duration: 30s;
+  animation-delay: -10s;
+}
+
+@keyframes float {
+  0% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-30px) rotate(5deg); }
+  100% { transform: translateY(0) rotate(0deg); }
+}
+
+/* Layout principal */
+#root {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Carte Holographique (Glassmorphism) */
+.login-form, .register-form, .profil-container {
+  background: rgba(15, 15, 30, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  padding: 40px;
+  width: 100%;
+  max-width: 450px;
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.1), inset 0 0 20px rgba(0,0,0,0.5);
+  position: relative;
+  overflow: hidden;
+  margin: 20px;
+}
+
+/* Effet de scan néon en haut de la carte */
+.login-form::before, .register-form::before, .profil-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #ffffff, transparent);
+  animation: scan 3s linear infinite;
+}
+
+@keyframes scan {
+  0% { left: -100%; }
+  100% { left: 100%; }
+}
+
+/* Titres */
+h1, h2 {
+  font-family: var(--font-title);
+  text-align: center;
+  color: #ffffff;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+  margin-bottom: 30px;
+}
+
+/* Inputs */
+input, select {
+  width: 100%;
+  padding: 15px;
+  margin-bottom: 20px;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--glass-border);
+  border-bottom: 2px solid #ffffff;
+  border-radius: 4px;
+  color: var(--star-white);
+  font-family: var(--font-text);
+  font-size: 1.1rem;
+  transition: all 0.3s ease;
+}
+
+input:focus, select:focus {
+  outline: none;
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+}
+
+input::placeholder {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+/* Boutons */
+button {
+  width: 100%;
+  padding: 15px;
+  background: transparent;
+  border: 2px solid #ffffff;
+  color: #ffffff;
+  font-family: var(--font-title);
+  font-size: 1.1rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+button:hover:not(:disabled) {
+  background: #ffffff;
+  color: #000000;
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+}
+
+button:disabled {
+  border-color: #666666;
+  color: #666666;
+  cursor: not-allowed;
+}
+
+/* Texte d'erreur */
+p[style*="color: red"], .error-text {
+  color: #808080 !important;
+  text-align: center;
+  text-shadow: 0 0 5px rgba(128, 128, 128, 0.5);
+}
+
+/* Liens en bas de form */
+p {
+  text-align: center;
+  margin-top: 15px;
+  font-size: 1.1rem;
+}
+
+/* Table profil */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 20px;
+}
+
+td {
+  padding: 15px 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+td:first-child {
+  color: #ffffff;
+  font-weight: bold;
+  width: 40%;
+}
+
+/* Styles pour Profil.jsx */
+.profil-wrapper {
+  min-height: 100vh;
+  background-color: #050510;
+  padding: 20px;
+}
+
+.profil-container-centered {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.profil-title {
+  margin-bottom: 30px;
+  text-align: center;
+  color: #fff;
+}
+
+.profil-error-text {
+  color: #808080;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.profil-empty-state {
+  text-align: center;
+  color: #fff;
+}
+
+.profil-debug-text {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.5);
+  margin-top: 10px;
+}
+
+.profil-data {
+  color: #fff;
+}
+
+.profil-table {
+  width: 100%;
+  border-collapse: collapse;
+  color: #fff;
+}
+
+.profil-table-row {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.profil-table-label {
+  padding: 12px;
+  font-weight: bold;
+  color: #ffffff;
+  width: 40%;
+}
+
+.profil-table-value {
+  padding: 12px;
+  color: #fff;
+}
+
+.profil-button-container {
+  text-align: center;
+  margin-top: 30px;
+}
+
+.logout-btn {
+  padding: 12px 30px;
+  background-color: rgba(128, 128, 128, 0.2);
+  border: 1px solid #808080;
+  color: #fff;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  font-family: var(--font-text);
+  transition: all 0.3s ease;
+}
+
+.logout-btn:hover:not(:disabled) {
+  background-color: rgba(128, 128, 128, 0.4);
+  box-shadow: 0 0 15px rgba(128, 128, 128, 0.5);
+}
+
+.logout-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* Styles pour les états de chargement et d'erreur */
+.loading-container,
+.error-container,
+.no-user-container {
+  padding: 20px;
+  color: #fff;
+  min-height: 100vh;
+  background-color: #0a0a0f;
+}
+
+.loading-container {
+  text-align: center;
+}
+
+.error-message {
+  color: red;
+}
+
+/* Styles pour RegisterForm.jsx */
+.register-input-time,
+.register-select-gender {
+  padding: 10px;
+  border-radius: 4px;
+  border: 1px solid var(--glass-border);
+  border-bottom: 2px solid #ffffff;
+  font-size: 16px;
+  background: rgba(0, 0, 0, 0.3);
+  color: var(--star-white);
+  font-family: var(--font-text);
+  transition: all 0.3s ease;
+}
+
+.register-input-time:focus,
+.register-select-gender:focus {
+  outline: none;
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+}
+
+/* Styles pour LoginForm.jsx */
+.login-error-message {
+  color: red;
+}

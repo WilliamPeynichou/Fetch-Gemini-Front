@@ -1,0 +1,420 @@
+/* Styles pour le composant Astro */
+
+.astro-container {
+    margin-top: 40px;
+    padding: 40px;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.astro-title {
+    text-align: center;
+    margin-bottom: 30px;
+    font-family: var(--font-title);
+    color: #ffffff;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.astro-card {
+    background: rgba(15, 15, 30, 0.6);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.1), inset 0 0 20px rgba(0,0,0,0.5);
+    position: relative;
+    overflow: hidden;
+}
+
+.astro-scan-line {
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #ffffff, transparent);
+    animation: scan 3s linear infinite;
+}
+
+@keyframes scan {
+    0% { left: -100%; }
+    100% { left: 100%; }
+}
+
+.astro-empty-state {
+    text-align: center;
+    padding: 40px;
+}
+
+.astro-loading {
+    color: #ffffff;
+}
+
+.astro-empty-text {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.astro-error {
+    color: #808080;
+    text-shadow: 0 0 5px rgba(128, 128, 128, 0.5);
+}
+
+.astro-table {
+    width: 100%;
+    border-collapse: collapse;
+    color: var(--star-white);
+}
+
+.astro-thead {
+    border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+    margin-bottom: 20px;
+}
+
+.astro-th {
+    padding: 15px;
+    text-align: left;
+    font-family: var(--font-title);
+    color: #ffffff;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.astro-tr {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    transition: background-color 0.3s;
+}
+
+.astro-tr.last-row {
+    border-bottom: none;
+}
+
+.astro-tr:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+    cursor: pointer;
+}
+
+.astro-td {
+    padding: 15px;
+    vertical-align: top;
+}
+
+.astro-symbol {
+    font-size: 28px;
+}
+
+.astro-name {
+    font-weight: bold;
+    font-family: var(--font-text);
+    font-size: 1.1rem;
+}
+
+.astro-value {
+    color: #e0e0e0;
+    font-weight: bold;
+    font-size: 1.1rem;
+    text-shadow: 0 0 5px rgba(224, 224, 224, 0.5);
+}
+
+.astro-description-title {
+    font-weight: bold;
+    margin-bottom: 6px;
+    color: #ffffff;
+    font-size: 0.95rem;
+}
+
+.astro-description-text {
+    font-size: 0.9em;
+    color: rgba(255, 255, 255, 0.7);
+    line-height: 1.5;
+}
+
+/* Styles pour l'affichage de l'horoscope du jour */
+.astro-horoscope-content {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.astro-sign-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 25px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.astro-sign-icon {
+    font-size: 32px;
+    filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.5));
+}
+
+.astro-sign-name {
+    font-family: var(--font-title);
+    color: #ffffff;
+    font-size: 1.8rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin: 0;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+.astro-date {
+    text-align: center;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.9rem;
+    margin-bottom: 25px;
+    font-style: italic;
+}
+
+.astro-horoscope-text {
+    margin-top: 20px;
+    line-height: 1.8;
+}
+
+.astro-paragraph {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 1.05rem;
+    line-height: 1.8;
+    margin-bottom: 20px;
+    text-align: justify;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.03);
+    border-left: 3px solid rgba(255, 255, 255, 0.3);
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.astro-paragraph:last-child {
+    margin-bottom: 0;
+}
+
+.astro-paragraph:hover {
+    background: rgba(255, 255, 255, 0.06);
+    border-left-color: #ffffff;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
+    transform: translateX(3px);
+}
+
+/* Styles pour le composant Horoscope */
+
+.horoscope-section {
+    margin-top: 40px;
+    padding: 20px;
+}
+
+.horoscope-container {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.horoscope-title {
+    text-align: center;
+    margin-bottom: 30px;
+    font-family: var(--font-title);
+    color: #ffffff;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.horoscope-card {
+    background: rgba(15, 15, 30, 0.6);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.1), inset 0 0 20px rgba(0,0,0,0.5);
+    position: relative;
+    overflow: hidden;
+}
+
+.horoscope-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #ffffff, transparent);
+    animation: scan 3s linear infinite;
+}
+
+.horoscope-loading,
+.horoscope-error,
+.horoscope-empty {
+    text-align: center;
+    padding: 40px;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.horoscope-loading {
+    color: #ffffff;
+}
+
+.horoscope-error {
+    color: #808080;
+}
+
+.horoscope-content {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.horoscope-element {
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    padding: 20px;
+    transition: all 0.3s ease;
+}
+
+.horoscope-element:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: #ffffff;
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+}
+
+.horoscope-element-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.horoscope-symbol {
+    font-size: 32px;
+    line-height: 1;
+}
+
+.horoscope-element-name {
+    font-family: var(--font-title);
+    color: #ffffff;
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin: 0;
+    text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+}
+
+.horoscope-element-body {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.horoscope-value-container {
+    margin-bottom: 15px;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.05);
+    border-left: 3px solid #ffffff;
+    border-radius: 8px;
+}
+
+.horoscope-value {
+    color: rgba(255, 255, 255, 0.95);
+    font-weight: normal;
+    font-size: 1rem;
+    text-shadow: none;
+    margin: 0;
+    line-height: 1.8;
+    text-align: justify;
+}
+
+.horoscope-value strong {
+    color: #ffffff;
+    margin-right: 8px;
+    font-weight: 600;
+}
+
+.horoscope-value-empty {
+    color: rgba(255, 255, 255, 0.5);
+    font-style: italic;
+    margin-bottom: 10px;
+    line-height: 1.6;
+    font-size: 0.9rem;
+}
+
+.horoscope-description {
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 0.95rem;
+    margin: 0;
+}
+
+.horoscope-meaning {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.horoscope-signe {
+    color: #e0e0e0;
+    font-size: 0.95rem;
+    margin-top: 8px;
+    margin: 0;
+}
+
+.horoscope-signe strong {
+    color: #ffffff;
+    margin-right: 8px;
+}
+
+/* Styles pour l'horoscope textuel */
+.horoscope-text-content {
+    padding: 20px 0;
+}
+
+.horoscope-sign {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 25px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.horoscope-sign-icon {
+    font-size: 48px;
+    filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.5));
+}
+
+.horoscope-sign-name {
+    font-family: var(--font-title);
+    color: #ffffff;
+    font-size: 2rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin: 0;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+.horoscope-date {
+    text-align: center;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.9rem;
+    margin-bottom: 25px;
+    font-style: italic;
+}
+
+.horoscope-text {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 1.1rem;
+    line-height: 1.8;
+    text-align: justify;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 12px;
+    border-left: 3px solid #ffffff;
+}
+
